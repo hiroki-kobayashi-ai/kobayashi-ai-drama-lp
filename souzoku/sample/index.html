@@ -45,6 +45,12 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .hero{background:linear-gradient(160deg,#1e4d5c 0%,#2c6474 60%,#3b7383 100%);color:#fff;padding:56px 0 64px;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;right:-120px;top:-80px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.06)}
 .brand{display:inline-block;border:1px solid rgba(255,255,255,.55);border-radius:4px;padding:3px 12px;font-size:13px;letter-spacing:.12em;margin-bottom:18px}
+.hero-grid{position:relative;z-index:1}
+.hero-vid{margin:32px auto 0;max-width:280px}
+.vframe{border-radius:20px;overflow:hidden;border:5px solid rgba(255,255,255,.9);background:#000;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.vframe iframe{display:block;width:100%;aspect-ratio:9/16;border:0}
+.vcap{text-align:center;font-size:12px;opacity:.9;margin-top:10px}
+@media (min-width:900px){.hero-grid{display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:center}.hero-vid{margin:0;max-width:none}}
 .hero h1{font-size:clamp(26px,5vw,40px);line-height:1.45;margin-bottom:16px}
 .hero h1 em{font-style:normal;color:#ffd58a}
 .hero p.lead{font-size:clamp(15px,2.4vw,18px);opacity:.95;max-width:640px}
@@ -204,7 +210,8 @@ body:has(#rk-bar) footer{padding-bottom:110px}
 </header>
 
 <section class="hero" style="padding-top:56px">
-  <div class="wrap">
+  <div class="wrap hero-grid">
+   <div class="hero-txt">
     <div class="brand serif">相続・事業承継まるごと相談室</div>
     <h1 class="serif">相続の手続き、<br><em>何から始めればいいか</em><br>わからない方へ。</h1>
     <p class="lead"><span data-k="office"></span>が、<span data-k="heroLead"></span><br>ご家族がご存命のうち、「そろそろかもしれない」という段階でのご相談も大歓迎です。</p>
@@ -218,6 +225,11 @@ body:has(#rk-bar) footer{padding-bottom:110px}
       <a class="btn btn-cta" href="#form">無料相談を予約する</a>
       <a class="btn btn-line" href="#form">LINEで気軽に聞いてみる</a>
     </div>
+   </div>
+   <div class="hero-vid">
+    <div class="vframe"><iframe id="heroVideo" title="相続の不安、一人で抱えないで。（約30秒）" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <p class="vcap">▶ 見本ドラマ「相続の不安、一人で抱えないで。」（約30秒）</p>
+   </div>
   </div>
 </section>
 
@@ -392,6 +404,7 @@ body:has(#rk-bar) footer{padding-bottom:110px}
 /* ===== 資格ごとの差し替えデータ ===== */
 var T = {
   zei: {
+    video: "taBijqNR8P4",
     office: function(n){ return n + "税理士事務所"; },
     lic: "税理士の独占業務",
     heroLead: "相続税がかかるかどうかの確認から申告まで、最初の一歩からお手伝いします。",
@@ -429,6 +442,7 @@ var T = {
     ]
   },
   shiho: {
+    video: "N2-NzgI7DsE",
     office: function(n){ return n + "司法書士事務所"; },
     lic: "司法書士の独占業務",
     heroLead: "実家の名義変更（相続登記）から家庭裁判所への書類まで、最初の一歩からお手伝いします。",
@@ -466,6 +480,7 @@ var T = {
     ]
   },
   gyosei: {
+    video: "hDSI-2xGUp8",
     office: function(n){ return n + "行政書士事務所"; },
     lic: "行政書士の独占業務",
     heroLead: "戸籍集めや遺産分割協議書など、相続の書類づくりを最初の一歩からお手伝いします。",
@@ -528,6 +543,8 @@ function render(){
   var d = T[state.t], n = state.n.trim() || "〇〇", o = d.office(n);
   document.querySelectorAll('[data-k="office"]').forEach(function(e){e.textContent=o});
   var kind = {zei:"税理士",shiho:"司法書士",gyosei:"行政書士"}[state.t];
+  var vf=document.getElementById("heroVideo"), vs="https://www.youtube-nocookie.com/embed/"+d.video+"?rel=0";
+  if(vf && vf.getAttribute("src")!==vs) vf.setAttribute("src",vs);
   document.title = kind + "事務所向け 相続・事業承継 相談LP 見本（" + o + "）｜有限会社小林塾 AIショートドラマ制作";
   var map = {lic:d.lic, heroLead:d.heroLead, heroBadge:d.heroBadge, repRole:d.repRole(o), regist:d.regist, relayNote:d.relayNote};
   Object.keys(map).forEach(function(k){document.querySelectorAll('[data-k="'+k+'"]').forEach(function(e){e.textContent=map[k]})});
