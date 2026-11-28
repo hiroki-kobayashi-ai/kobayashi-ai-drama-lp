@@ -136,6 +136,19 @@ details p{margin:10px 0 0;font-size:16px}
 /* bottom bar */
 #bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(28,15,10,.96);display:flex;gap:8px;align-items:center;justify-content:center;padding:10px 12px;color:#FFE9B0;font-weight:900;font-size:15px}
 #bar a{background:#E8B825;color:#1C0F0A;text-decoration:none;border-radius:999px;padding:8px 18px}
+.keiri-band{background:linear-gradient(90deg,#0E5A3A,#14805A);color:#fff}
+.keiri-band .in{max-width:1080px;margin:0 auto;padding:22px;display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center}
+.keiri-band b{font-family:'Dela Gothic One';font-weight:400;font-size:26px;color:#FFE66B}
+.keiri-band a{background:#FFE66B;color:#0E3A26;font-weight:900;text-decoration:none;border-radius:999px;padding:12px 26px;box-shadow:0 5px 0 #8A7A00;white-space:nowrap}
+#keiri{background:#0E3A26;color:#fff}
+#keiri h2{color:#FFE66B}
+#keiri .lead{color:#D8F2E4}
+.kplans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;max-width:900px;margin:0 auto}
+.kplans div{background:#fff;color:#0E3A26;border-radius:20px;padding:20px;text-align:center;border:4px solid transparent}
+.kplans div.rec{border-color:#FFE66B}
+.kplans b{display:block;font-size:18px;font-weight:900}
+.kplans span{display:block;font-family:'Dela Gothic One';font-size:36px;color:#14805A;line-height:1.3}
+.kcta{display:inline-block;background:#FFE66B;color:#0E3A26;text-decoration:none;font-weight:900;font-size:22px;padding:18px 34px;border-radius:999px;box-shadow:0 6px 0 #8A7A00;margin-top:26px}
 footer{background:#120905;color:#D9C8B8;font-size:14px;line-height:1.9;padding-bottom:70px}
 footer .w{padding:28px 22px}
 @media(max-width:700px){
@@ -155,7 +168,7 @@ footer .w{padding:28px 22px}
 </head>
 <body>
 
-<nav class="top"><div class="in"><span class="brand">小林塾 年末年始キャンペーン</span><a href="#sample">見本</a><a href="#price">料金</a><a href="#use">使い方</a><a href="#flow">流れ</a><a class="go" href="#apply">申込・相談</a></div></nav>
+<nav class="top"><div class="in"><span class="brand">小林塾 年末年始キャンペーン</span><a href="#sample">見本</a><a href="#price">料金</a><a href="#use">使い方</a><a href="#flow">流れ</a><a href="#keiri" style="color:#FFE66B">お店の経理</a><a class="go" href="#apply">申込・相談</a></div></nav>
 
 <section class="hero">
 <div class="bg"><img src="img/p02.jpg" alt=""><img src="img/p04.jpg" alt=""><img src="img/p08.jpg" alt=""><img src="img/p15.jpg" alt=""><img src="img/p10.jpg" alt=""><img src="img/p06.jpg" alt=""><img src="img/p12.jpg" alt=""><img src="img/p03.jpg" alt=""></div>
@@ -179,6 +192,7 @@ footer .w{padding:28px 22px}
 </div>
 </section>
 
+<div class="keiri-band"><div class="in"><span>年末年始の次は<b>確定申告</b>。お店の帳簿・経理は、AIでまるごと<b>月980円〜</b>（税別）</span><a href="https://night-money-client-desk.emuroistarvirtue.chatgpt.site/general/?src=inshoku_lp" target="_blank" rel="noopener" data-k="band">ひとり経理を見る →</a></div></div>
 <section id="sample" style="background:#FFF7E8">
 <div class="w">
 <h2><small>SAMPLE</small>まずは見本をどうぞ</h2>
@@ -303,6 +317,20 @@ footer .w{padding:28px 22px}
 </div>
 </section>
 
+<section id="keiri">
+<div class="w">
+<h2><small>ALSO</small>お店の経理も、AIでまるごと。</h2>
+<p class="lead">同じ有限会社小林塾の「ひとり経理」。レシート・通帳・カード明細を送るだけで、帳簿づけと確定申告の準備をAIと一緒に進めます。<br>年末年始の忙しさが落ち着いたら、2〜3月の確定申告まで一気に片づけましょう。</p>
+<div class="kplans">
+<div><b>SMART</b><span>980円</span>月額（税別）<br><small>経理が整ったお店の最適化プラン</small></div>
+<div class="rec"><b>STANDARD（はじめての方）</b><span>2,980円</span>月額（税別）<br><small>はじめての方の基本プラン</small></div>
+<div><b>FULL</b><span>4,980円</span>月額（税別）<br><small>まるごと任せたい方に</small></div>
+</div>
+<div class="ctabox"><a class="kcta" href="https://night-money-client-desk.emuroistarvirtue.chatgpt.site/general/?src=inshoku_lp" target="_blank" rel="noopener" data-k="section">ひとり経理の詳しいご案内を見る →</a>
+<div class="cta-note" style="color:#D8F2E4">※料金・内容はひとり経理のページでご確認ください。個別の税務判断は税理士・税務署にご相談ください。</div></div>
+</div>
+</section>
+
 <section style="background:#FFF7E8">
 <div class="w">
 <h2><small>Q&amp;A</small>よくあるご質問</h2>
@@ -377,7 +405,7 @@ footer .w{padding:28px 22px}
 <div>ほかの業種の制作例・料金表は <a href="/?src=inshoku">AIショートドラマ制作のホームページ</a> へ。</div>
 </div></footer>
 
-<div id="bar"><span>年末年始キャンペーン 12/31まで</span><a href="#apply">申込・相談</a><a href="https://line.me/R/ti/p/@946zxquu" target="_blank" rel="noopener" style="background:#06C755;color:#fff">LINE</a></div>
+<div id="bar"><span>年末年始キャンペーン 12/31まで</span><a href="#apply">申込・相談</a><a href="https://line.me/R/ti/p/@946zxquu" target="_blank" rel="noopener" style="background:#06C755;color:#fff">LINE</a><a href="https://night-money-client-desk.emuroistarvirtue.chatgpt.site/general/?src=inshoku_lp" target="_blank" rel="noopener" data-k="bar" style="background:#14805A;color:#fff">経理</a></div>
 
 <script>
 (function(){
@@ -406,6 +434,7 @@ footer .w{padding:28px 22px}
   f.addEventListener('change',upd);f.addEventListener('input',upd);upd();
   var lb=document.getElementById('linebtn');if(LINE_URL){lb.href=LINE_URL;lb.style.display='block'}
   lb.addEventListener('click',function(){ev('ins_line_tap')});
+  document.querySelectorAll('a[data-k]').forEach(function(a){a.addEventListener('click',function(){ev('ins_keiri_tap',{pos:a.getAttribute('data-k')})})});
   document.getElementById('mailbtn').addEventListener('click',function(){ev('ins_mail_tap')});
   var focused=false;f.addEventListener('focusin',function(){if(!focused){focused=true;ev('ins_form_focus')}});
   document.querySelectorAll('a.cta,#bar a').forEach(function(a){a.addEventListener('click',function(){ev('ins_cta_tap',{label:a.textContent.slice(0,20)})})});
