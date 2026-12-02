@@ -40,7 +40,16 @@ section{padding:72px 0}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px}
 .hero .note{font-size:12px;color:#b9cde2;margin-top:12px}
 .video{position:relative;width:100%;max-width:340px;margin:0 auto;aspect-ratio:9/16;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);background:#000}
-.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+/* gallery */
+.gallery{background:#fff}
+.glist{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:900px;margin:0 auto}
+.gitem{text-align:center}
+.gitem .gv{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 8px 22px rgba(27,59,95,.15)}
+.gitem video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gitem b{display:block;color:var(--navy);font-size:16px;margin-top:12px}
+.gitem span{display:block;font-size:13px;color:var(--sub)}
+.glead{text-align:center;max-width:680px;margin:-16px auto 28px;color:#444;font-size:15px}
 .vcap{text-align:center;font-size:12px;color:#b9cde2;margin-top:10px}
 /* worries */
 .worry{background:var(--pale)}
@@ -89,7 +98,8 @@ footer{background:#13304f;color:#b9cde2;font-size:13px;padding:28px 0;text-align
 @media(max-width:760px){
  body{font-size:15px}
  .htel{display:none}
- .hero .wrap,.story .box,.cards,.cbox{grid-template-columns:1fr}
+ .hero .wrap,.story .box,.cards,.cbox,.glist{grid-template-columns:1fr}
+ .glist{max-width:320px}
  .hero{padding:36px 0 44px}
  .flow ol{grid-template-columns:1fr}
  .flow li:not(:last-child):after{right:50%;top:auto;bottom:-14px;transform:translateX(50%) rotate(90deg)}
@@ -123,8 +133,8 @@ footer{background:#13304f;color:#b9cde2;font-size:13px;padding:28px 0;text-align
     <p class="note">完全予約制です。お問い合わせフォームは24時間受付しています。</p>
   </div>
   <div>
-    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/taBijqNR8P4?rel=0" title="相続のショートドラマ（見本）" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
-    <p class="vcap">30秒のショートドラマ（見本）</p>
+    <div class="video"><video src="../../media/saito-lipsync.mp4" poster="../../media/saito-lipsync.jpg" controls playsinline preload="none" data-ev="saito_video_hero" title="生前贈与のショートドラマ「毎年ありがとう、おばあちゃん」（見本）"></video></div>
+    <p class="vcap">30秒のショートドラマ「毎年ありがとう、おばあちゃん」（見本）</p>
   </div>
 </div></section>
 
@@ -150,6 +160,17 @@ footer{background:#13304f;color:#b9cde2;font-size:13px;padding:28px 0;text-align
     <div class="scene"><div class="num">03</div><h3>数年後、相続のとき</h3><p>迷うことは少なく、兄弟で揉めることもなく。「あのとき話しておいて本当によかった」と、母が笑いました。</p></div>
   </div>
   <p class="quote">お客様の「思いの実現」に寄り添う生前相続対策を、<br>より多くのご家族へ。</p>
+</div></section>
+
+<section class="gallery" id="gallery"><div class="wrap">
+  <span class="en">GALLERY</span>
+  <h2>動画ギャラリー</h2>
+  <p class="glead">同じお話「毎年ありがとう、おばあちゃん」（生前贈与）を、3つの作り方で並べています。</p>
+  <div class="glist">
+    <div class="gitem"><div class="gv"><video src="../../media/saito-kami-a.mp4" poster="../../media/saito-kami-a.jpg" controls playsinline preload="none" data-ev="saito_video_kami_a"></video></div><b>紙芝居型 A</b><span>絵をつないで、語りで伝える（26秒）</span></div>
+    <div class="gitem"><div class="gv"><video src="../../media/saito-kami-b.mp4" poster="../../media/saito-kami-b.jpg" controls playsinline preload="none" data-ev="saito_video_kami_b"></video></div><b>紙芝居型 B</b><span>絵のタッチを変えた版（26秒）</span></div>
+    <div class="gitem"><div class="gv"><video src="../../media/saito-lipsync.mp4" poster="../../media/saito-lipsync.jpg" controls playsinline preload="none" data-ev="saito_video_lipsync"></video></div><b>ドラマ型（口の動きつき）</b><span>人物が話して動く（31秒）</span></div>
+  </div>
 </div></section>
 
 <section class="svc" id="price"><div class="wrap">
