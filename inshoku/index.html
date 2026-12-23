@@ -388,7 +388,7 @@ footer .w{padding:28px 22px}
 <div class="q"><label class="l" for="msg">ひとこと<i class="o">任意</i></label><textarea id="msg" name="msg" rows="3" placeholder="例：12月中旬までに使いたい／ランチ用も作りたい"></textarea></div>
 <div class="sum">目安の金額：<span id="total">2,000</span> 円（税別）<br><small style="font-weight:700">※最終の金額はメールでご確認いただいてから制作します。お振込みを確認してから制作に入ります。</small></div>
 <div class="q" id="agree"><span class="l">ご確認<i>必須</i></span>
-<label style="display:block;margin:8px 0;font-size:15px;line-height:1.7"><input type="checkbox" id="ag1" style="width:18px;height:18px;vertical-align:-3px;margin-right:8px"><a href="https://kobayashijuku.co.jp/kiyaku-douga.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">動画・LP・SNS投稿代行 ご利用規約</a>を読み、同意します</label>
+<label style="display:block;margin:8px 0;font-size:15px;line-height:1.7"><input type="checkbox" id="ag1" style="width:18px;height:18px;vertical-align:-3px;margin-right:8px">事業のために申し込みます。<a href="https://kobayashijuku.co.jp/kiyaku-douga.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">動画・LP・SNS投稿代行 ご利用規約</a>を読み、同意します</label>
 <label style="display:block;margin:8px 0;font-size:15px;line-height:1.7"><input type="checkbox" id="ag2" style="width:18px;height:18px;vertical-align:-3px;margin-right:8px"><a href="https://kobayashijuku.co.jp/privacy.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">個人情報の取り扱い</a>（グループ会社での共同利用を含みます）を読み、同意します</label>
 <label style="display:block;margin:8px 0;font-size:15px;line-height:1.7"><input type="checkbox" id="ag3" style="width:18px;height:18px;vertical-align:-3px;margin-right:8px">（任意）グループ会社のラサール＆パートナーズ株式会社から、保険・資金繰りのご案内メールを受け取ります</label></div>
 <div class="btns">
@@ -433,7 +433,7 @@ footer .w{padding:28px 22px}
     var n=val('num');
     return ['【'+KIND+'】','ご用件：'+val('mode'),'ご希望：'+items().map(function(i){return i.value}).join('、')+(items().some(function(i){return i.getAttribute('data-v')})?'（動画 各'+(n==='3'?'3本以上':n+'本')+'）':''),'用途：'+[].slice.call(f.querySelectorAll('input[name=use]:checked')).map(function(i){return i.value}).join('、'),
       '写真：'+val('photo'),'ご連絡方法：'+val('via'),'店名：'+f.shop.value.trim(),'お名前：'+f.name.value.trim(),'メール：'+f.mail.value.trim(),'電話：'+f.tel.value.trim(),
-      '目安の金額：'+document.getElementById('total').textContent+'円（税別）','ひとこと：'+f.msg.value.trim(),'同意：ご利用規約 '+(document.getElementById('ag1').checked?'同意':'未確認')+'／個人情報 '+(document.getElementById('ag2').checked?'同意':'未確認')+'／ラサールからの案内メール '+(document.getElementById('ag3').checked?'希望する':'希望しない')].join('\n');
+      '目安の金額：'+document.getElementById('total').textContent+'円（税別）','ひとこと：'+f.msg.value.trim(),'同意：事業のための申し込み・ご利用規約 '+(document.getElementById('ag1').checked?'同意':'未確認')+'／個人情報 '+(document.getElementById('ag2').checked?'同意':'未確認')+'／ラサールからの案内メール '+(document.getElementById('ag3').checked?'希望する':'希望しない')].join('\n');
   }
   function upd(){calc();var m=document.getElementById('mailbtn');m.href='mailto:drama@kobayashijuku.co.jp?subject='+encodeURIComponent('【飲食店キャンペーン】'+val('mode')+'（'+(f.shop.value.trim()||'店名')+'）')+'&body='+encodeURIComponent(text()+'\n')}
   f.addEventListener('change',upd);f.addEventListener('input',upd);upd();
